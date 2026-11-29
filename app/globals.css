@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --gt-bg-canvas: #121316;
+    --gt-bg-surface: #181a1f;
+    --gt-bg-elevated: #1e2027;
+    --gt-bg-hover: #252830;
+    --gt-border: #2c2f38;
+    --gt-text-primary: #f3f4f6;
+    --gt-text-secondary: #a1a6b3;
+    --gt-text-muted: #7c8291;
+    --gt-accent: #22d3ee;
+    --gt-risk-high: #ef4444;
+    --gt-risk-medium: #f59e0b;
+    --gt-risk-low: #22c55e;
+    --gt-radius: 8px;
+    --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      "Liberation Mono", "Courier New", monospace;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    background-color: var(--gt-bg-canvas);
+    color: var(--gt-text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* Restraint-focused flat GIS surfaces */
+.gt-hud-panel {
+  background-color: var(--gt-bg-surface);
+  border: 1px solid var(--gt-border);
+  border-radius: var(--gt-radius);
+}
+
+.gt-hud-subcard {
+  background-color: var(--gt-bg-elevated);
+  border: 1px solid var(--gt-border);
+  border-radius: var(--gt-radius);
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gt-bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gt-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b3f4a;
+}
+
+/* Leaflet neutral dark overrides */
+.leaflet-container {
+  background: #14161a !important;
+  font-family: var(--font-sans);
+}
+
+.gt-esri-dark-tiles {
+  filter: brightness(78%) contrast(96%) saturate(0%);
+}
+
+.gt-esri-ref-tiles {
+  filter: brightness(72%) contrast(90%) saturate(0%);
+}
+
+.gt-osm-dark-tiles {
+  filter: invert(92%) hue-rotate(180deg) brightness(82%) contrast(92%)
+    saturate(0%);
+}
+
+.leaflet-control-attribution {
+  background: rgba(24, 26, 31, 0.92) !important;
+  color: var(--gt-text-secondary) !important;
+  font-size: 12px !important;
+  border-top: 1px solid var(--gt-border);
+  border-left: 1px solid var(--gt-border);
+  border-top-left-radius: var(--gt-radius);
+  padding: 2px 8px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--gt-accent) !important;
+}
+
+.leaflet-control-scale-line {
+  background: rgba(24, 26, 31, 0.92) !important;
+  border: 1px solid var(--gt-border) !important;
+  border-top: none !important;
+  color: var(--gt-text-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+  padding: 2px 8px !important;
+}
+
+.leaflet-tooltip.gt-map-tooltip {
+  background: var(--gt-bg-surface);
+  border: 1px solid var(--gt-border);
+  color: var(--gt-text-primary);
+  border-radius: var(--gt-radius);
+  padding: 8px 12px;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.leaflet-tooltip.gt-map-tooltip::before {
+  border-top-color: var(--gt-border);
+}
